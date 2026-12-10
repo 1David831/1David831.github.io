@@ -5,318 +5,408 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Tech Gaming Apps</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LagCatchr, ReplayClutch, StepClutch و DarkMate: برامج عربية للي بيلعب على الويندوز، وكل واحد له نسخة مجانية.">
+<meta name="description" content="LagCatchr, ReplayClutch, StepClutch و DarkMate: برامج عربية للجيمرز على الويندوز. كل برنامج له نسخة مجانية.">
+<meta property="og:title" content="David Tech · برامج للجيمرز على الويندوز">
+<meta property="og:description" content="فريمات أنضف، خطوات أوضح، لقطاتك محفوظة، ومساعد بيشغّل الجهاز بالكلام. جرّب ببلاش.">
+<meta property="og:image" content="https://1david831.github.io/img/og.jpg">
+<meta property="og:url" content="https://1david831.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
 <style>
-/* Layout: one dark HUD world like the apps themselves. A boot readout opens the page, then one panel per app in its own colour, then the order form. */
+/* Layout: a moving neon grid floor behind everything; a hero with the four apps fanned out like cards in a hand;
+   a feature ticker; one angled panel per app in its own colour; the bundle; the order form; questions. Dark only, like the apps. */
 :root {
-  --bg: #07080b; --panel: #0e1016; --panel-2: #141720; --line: #232736; --fg: #eceef4; --muted: #9ba2b4; --dim: #6b7286;
-  --lag: #ff8a3d; --rep: #2fd3b5; --step: #a78bfa; --dark: #ff243d; --good: #58c98b; --warn: #f2c14e;
+  --bg: #06070a; --panel: #0c0e14; --panel-2: #121520; --line: #20253a; --fg: #eef0f6; --muted: #9ca3b6; --dim: #687089;
+  --lag: #ff8a3d; --rep: #2fd3b5; --step: #a78bfa; --dark: #ff243d; --good: #5fd394; --warn: #f2c14e;
   --display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --hud: "Chakra Petch", "Bahnschrift", "Segoe UI", sans-serif;
-  --r: 4px;
+  --cut: 14px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font: 400 16px/1.75 var(--body); direction: rtl; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.75 var(--body); overflow-x: hidden; }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.latin { font-family: var(--hud); direction: ltr; unicode-bidi: isolate; letter-spacing: .02em; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.3; }
 p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.25; }
+.wrap { position: relative; max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.latin { font-family: var(--hud); direction: ltr; unicode-bidi: isolate; }
+#floor { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 /* header */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
-.brand { font: 700 18px var(--hud); letter-spacing: .08em; direction: ltr; }
-.brand span { color: var(--muted); font-weight: 500; }
-.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
-.nav a { text-decoration: none; font: 600 13px var(--hud); letter-spacing: .04em; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); color: var(--muted); direction: ltr; }
-.nav a:hover, .nav a:focus-visible { color: var(--fg); border-color: var(--a); outline: none; }
-
-/* hero */
-.hero { padding-block: 64px 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(32px, 5vw, 52px); }
-.hero .lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 34em; }
-.hero .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-.boot { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 18px; font: 500 14px/2 var(--hud); direction: ltr; text-align: left; overflow: hidden; min-width: 0; }
-.boot .row { display: flex; gap: 10px; white-space: nowrap; }
-.boot .row b { font-weight: 600; }
-.boot .ok { margin-left: auto; color: var(--good); }
-.boot .caret { display: inline-block; width: 8px; height: 15px; background: var(--fg); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-.boot::after { content: ""; position: absolute; inset: 0 0 auto; height: 70px; background: linear-gradient(transparent, color-mix(in srgb, var(--rep) 12%, transparent)); transform: translateY(-80px); animation: sweep 4.5s ease-in-out 1s infinite; pointer-events: none; }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes sweep { to { transform: translateY(260px); } }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); }
+.top .wrap { display: flex; align-items: center; gap: 14px; padding-block: 10px; }
+.brand { font: 700 18px var(--hud); letter-spacing: .1em; direction: ltr; white-space: nowrap; text-decoration: none; }
+.brand b { background: linear-gradient(90deg, var(--lag), var(--rep), var(--step), var(--dark)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav { display: flex; gap: 4px; margin-inline-start: auto; flex-wrap: wrap; }
+.nav a { text-decoration: none; font: 600 13px var(--hud); padding: 6px 10px; color: var(--muted); border-radius: 3px; direction: ltr; }
+.nav a:hover, .nav a:focus-visible { color: var(--fg); background: color-mix(in srgb, var(--a) 16%, transparent); outline: none; }
+.lang { font: 700 13px var(--hud); min-width: 44px; height: 34px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 3px; cursor: pointer; }
+.lang:hover, .lang:focus-visible { border-color: var(--fg); outline: none; }
+@media (max-width: 760px) { .nav { display: none; } .lang { margin-inline-start: auto; } }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--r); border: 1px solid var(--a, var(--fg)); background: var(--a, var(--fg)); color: #0a0b0f; font: 600 15px var(--body); text-decoration: none; cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-.btn.ghost:hover { border-color: var(--a, var(--fg)); }
-.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn { --a: var(--fg); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; background: var(--a); color: #07080c; font: 700 15px var(--body); text-decoration: none; cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: filter .15s, transform .15s; }
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--a); }
+.btn.big { min-height: 54px; padding: 0 26px; font-size: 17px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-block: 64px 36px; }
+.eyebrow { display: inline-flex; gap: 10px; align-items: center; font: 600 13px var(--hud); letter-spacing: .14em; color: var(--muted); direction: ltr; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 12px var(--good); }
+.hero h1 { font-size: clamp(34px, 5.4vw, 60px); margin-top: 14px; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--lag), var(--dark) 40%, var(--step) 75%, var(--rep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 34em; }
+.typed { margin-top: 18px; font: 600 15px var(--hud); direction: ltr; unicode-bidi: isolate; display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); min-height: 40px; }
+.typed .c { color: var(--a, var(--rep)); }
+.typed .caret { width: 8px; height: 16px; background: currentColor; animation: blink 1s steps(1) infinite; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; padding: 0; }
+.chips li { font-size: 13px; color: var(--muted); padding: 4px 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.deck { position: relative; aspect-ratio: 16 / 11; perspective: 1400px; min-width: 0; }
+.deck figure { position: absolute; inset: 8% 6%; margin: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .3s; transform-origin: 50% 100%; }
+.deck img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border: 1px solid color-mix(in srgb, var(--a) 55%, var(--line)); box-shadow: 0 30px 60px -20px #000, 0 0 40px -12px var(--a); }
+.deck figcaption { position: absolute; bottom: -12px; inset-inline-start: 14px; font: 700 12px var(--hud); letter-spacing: .12em; background: var(--a); color: #07080c; padding: 3px 9px; direction: ltr; }
+.deck figure:nth-child(1) { transform: rotate(-9deg) translate(-12%, 4%) scale(.86); filter: brightness(.7); }
+.deck figure:nth-child(2) { transform: rotate(-3deg) translate(-4%, 1%) scale(.9); filter: brightness(.82); }
+.deck figure:nth-child(3) { transform: rotate(3deg) translate(4%, 0) scale(.94); filter: brightness(.92); }
+.deck figure:nth-child(4) { transform: rotate(8deg) translate(10%, -2%) scale(.98); }
+.deck:hover figure:nth-child(1) { transform: rotate(-14deg) translate(-26%, 6%) scale(.84); }
+.deck:hover figure:nth-child(4) { transform: rotate(12deg) translate(22%, -4%) scale(1); }
+.deck figure:hover { filter: none; z-index: 5; }
+
+/* ticker */
+.ticker { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, transparent); overflow: hidden; direction: ltr; }
+.ticker .row { display: flex; gap: 36px; width: max-content; padding-block: 12px; animation: run 38s linear infinite; font: 600 14px var(--hud); letter-spacing: .08em; white-space: nowrap; }
+.ticker span b { color: var(--a); margin-inline-end: 8px; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* sections */
+section { scroll-margin-top: 76px; }
+.head { display: grid; gap: 8px; margin-bottom: 26px; }
+.head .k { font: 600 13px var(--hud); letter-spacing: .16em; color: var(--muted); direction: ltr; text-align: start; }
+.head h2 { font-size: clamp(26px, 3.4vw, 38px); }
+.head p { color: var(--muted); max-width: 46em; }
 
 /* app panels */
-.apps { display: grid; gap: 28px; padding-block: 24px 48px; }
-.app { --a: var(--lag); position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; padding: 28px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--a) 28%, var(--line)); border-radius: var(--r); scroll-margin-top: 80px; }
-.app::before, .app::after { content: ""; position: absolute; width: 16px; height: 16px; border: 2px solid var(--a); }
-.app::before { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
-.app::after { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
-.app.rev { grid-template-columns: .85fr 1.15fr; }
+.apps { display: grid; gap: 26px; padding-block: 56px 30px; }
+.app { --a: var(--lag); position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; padding: 26px; background: linear-gradient(135deg, color-mix(in srgb, var(--a) 9%, var(--panel)), var(--panel) 45%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); scroll-margin-top: 80px; transition: transform .25s; }
+.app::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); clip-path: inherit; }
+.app::after { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 120px; height: 3px; background: var(--a); box-shadow: 0 0 16px var(--a); }
+.app:hover { transform: translateY(-3px); }
 .app.rev .shot { order: 2; }
-.shot { position: relative; min-width: 0; }
-.shot img { display: block; width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--line); box-shadow: 0 0 0 1px #000, 0 18px 50px -20px color-mix(in srgb, var(--a) 55%, transparent); }
-.shot .chip { position: absolute; top: 10px; left: 10px; width: 46%; max-width: 230px; border-radius: 6px; box-shadow: 0 6px 20px #000a; }
-.info { min-width: 0; display: grid; gap: 14px; }
-.kicker { font: 600 13px var(--hud); letter-spacing: .14em; color: var(--a); direction: ltr; text-align: right; }
-.info h2 { font-size: clamp(24px, 3vw, 30px); }
+.shot { position: relative; min-width: 0; align-self: center; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 20px 50px -22px color-mix(in srgb, var(--a) 70%, transparent); }
+.shot .chip { position: absolute; top: 10px; inset-inline-start: 10px; width: 44%; max-width: 230px; box-shadow: 0 6px 20px #000a; }
+.info { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.tag { display: flex; align-items: center; gap: 10px; font: 700 14px var(--hud); letter-spacing: .14em; color: var(--a); direction: ltr; justify-content: flex-start; }
+:root[dir="rtl"] .tag { justify-content: flex-end; }
+.tag .ico { width: 34px; height: 34px; display: grid; place-items: center; background: color-mix(in srgb, var(--a) 18%, transparent); border: 1px solid color-mix(in srgb, var(--a) 50%, transparent); font-size: 16px; }
+.info h3 { font-size: clamp(22px, 2.8vw, 30px); }
 .info .desc { color: var(--muted); }
-.feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.feat li { position: relative; padding-right: 18px; }
-.feat li::before { content: ""; position: absolute; right: 0; top: .72em; width: 8px; height: 8px; background: var(--a); transform: rotate(45deg); }
+.feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.feat li { position: relative; padding-inline-start: 22px; }
+.feat li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 9px; height: 9px; background: var(--a); transform: rotate(45deg); box-shadow: 0 0 10px var(--a); }
 .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; }
-.tier { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
-.tier h3 { font-size: 14px; color: var(--a); margin-bottom: 4px; }
+.tier { background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--line); padding: 12px 14px; }
+.tier h4 { margin: 0 0 4px; font: 700 13px var(--hud); letter-spacing: .1em; color: var(--a); }
 .tier p { color: var(--muted); line-height: 1.65; }
 .buy { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.price { font: 700 24px var(--hud); margin-left: auto; }
+.price { margin-inline-start: auto; font: 700 28px var(--hud); direction: ltr; }
 .price small { font: 500 14px var(--body); color: var(--muted); }
 .req { font-size: 13px; color: var(--dim); }
 
-/* bundle + order */
-.order { padding-block: 24px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-.order h2 { font-size: 30px; }
+/* bundle */
+.bundle { position: relative; margin-block: 30px 10px; padding: 34px 28px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; overflow: hidden;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--lag) 22%, var(--panel)), color-mix(in srgb, var(--dark) 18%, var(--panel)) 35%, color-mix(in srgb, var(--step) 18%, var(--panel)) 65%, color-mix(in srgb, var(--rep) 20%, var(--panel)));
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+.bundle h2 { font-size: clamp(24px, 3.2vw, 36px); }
+.bundle p { color: var(--fg); opacity: .85; margin-top: 6px; }
+.bundle .deal { text-align: center; direction: ltr; }
+.bundle .old { font: 600 18px var(--hud); color: var(--muted); text-decoration: line-through; }
+.bundle .new { font: 700 46px/1 var(--hud); }
+.bundle .new small { font: 600 16px var(--body); }
+
+/* order */
+.order { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; padding-block: 56px; }
 .steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
-.steps li::before { content: counter(s); font: 700 15px var(--hud); width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r); color: var(--fg); }
-.steps li p { color: var(--muted); }
-.steps li b { color: var(--fg); font-weight: 600; }
-.cart { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.steps li::before { content: counter(s); font: 700 16px var(--hud); width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); }
+.steps p { color: var(--muted); } .steps b { color: var(--fg); }
+.cart { background: var(--panel); border: 1px solid var(--line); padding: 22px; display: grid; gap: 14px; }
 .pick { display: grid; gap: 8px; }
-.pick label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; }
-.pick label:has(input:checked) { border-color: var(--a); background: color-mix(in srgb, var(--a) 8%, transparent); }
+.pick label { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); cursor: pointer; transition: border-color .15s, background .15s; }
+.pick label:has(input:checked) { border-color: var(--a); background: color-mix(in srgb, var(--a) 9%, transparent); }
 .pick input { accent-color: var(--a); width: 18px; height: 18px; }
 .pick .n { font: 600 15px var(--hud); direction: ltr; }
-.pick .p { margin-right: auto; font: 600 15px var(--hud); color: var(--muted); }
-.total { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
-.total .sum { font: 700 30px var(--hud); margin-right: auto; }
+.pick .p { margin-inline-start: auto; font: 600 15px var(--hud); color: var(--muted); direction: ltr; }
+.total { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; flex-wrap: wrap; }
+.total .sum { font: 700 32px var(--hud); margin-inline-start: auto; direction: ltr; }
 .total .note { color: var(--good); font-size: 14px; }
-.msg { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; font-size: 14px; color: var(--muted); white-space: pre-wrap; }
+.msg { background: var(--bg); border: 1px solid var(--line); padding: 12px 14px; font-size: 14px; color: var(--muted); white-space: pre-wrap; }
 .pay { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
 .pay .v { color: var(--fg); font: 600 15px var(--hud); direction: ltr; unicode-bidi: isolate; user-select: all; }
-.pay .missing { color: var(--warn); }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.copied { color: var(--good); font-size: 14px; align-self: center; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.copied { color: var(--good); font-size: 14px; }
 
 /* faq */
-.faq { padding-block: 8px 64px; }
-.faq h2 { font-size: 30px; margin-bottom: 14px; }
+.faq { padding-block: 10px 70px; }
 .faq details { border-top: 1px solid var(--line); padding-block: 14px; }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; font: 600 17px var(--display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::after { content: "+"; font: 600 20px var(--hud); color: var(--muted); }
+.faq summary::after { content: "+"; font: 600 22px var(--hud); color: var(--muted); }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { color: var(--muted); margin-top: 8px; max-width: 62em; }
-footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--dim); font-size: 14px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 90px; color: var(--dim); font-size: 14px; }
+.wa { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(18px, env(safe-area-inset-right, 0px)); z-index: 50; display: inline-flex; gap: 8px; align-items: center; padding: 12px 16px; background: #25d366; color: #052e14; font: 700 15px var(--body); text-decoration: none; border-radius: 999px; box-shadow: 0 10px 30px -8px #25d366; }
+.wa svg { width: 20px; height: 20px; }
 
-@media (max-width: 860px) {
-  .hero, .app, .app.rev, .order { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .hero, .app, .order, .bundle { grid-template-columns: 1fr; }
   .app.rev .shot { order: 0; }
+  .hero { padding-block: 36px 20px; }
+  .deck { max-width: 560px; width: 100%; margin-inline: auto; }
   .app { padding: 18px; }
-  .hero { padding-block: 36px 24px; }
 }
-@media (max-width: 480px) { .tiers { grid-template-columns: 1fr; } .boot { font-size: 12.5px; } }
-@media (prefers-reduced-motion: reduce) { .boot::after, .boot .caret { animation: none; } html { scroll-behavior: auto; } }
+@media (max-width: 480px) { .tiers { grid-template-columns: 1fr; } .wa span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ticker .row, .typed .caret { animation: none; } html { scroll-behavior: auto; } .deck figure, .app { transition: none; } }
 </style>
 </head>
 <body>
+<canvas id="floor" aria-hidden="true"></canvas>
+
 <header class="top">
   <div class="wrap">
-    <div class="brand">DAVID TECH <span>· GAMING APPS</span></div>
-    <nav class="nav" aria-label="البرامج">
+    <a class="brand" href="#top">DAVID TECH <b>· GAMING</b></a>
+    <nav class="nav" aria-label="Apps">
       <a href="#lagcatchr" style="--a: var(--lag)">LagCatchr</a>
       <a href="#replayclutch" style="--a: var(--rep)">ReplayClutch</a>
       <a href="#stepclutch" style="--a: var(--step)">StepClutch</a>
       <a href="#darkmate" style="--a: var(--dark)">DarkMate</a>
+      <a href="#order" style="--a: var(--good)" data-en="Order">اطلب</a>
     </nav>
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
   </div>
 </header>
 
-<main>
+<main id="top">
   <section class="wrap hero">
     <div>
-      <h1>عدّة الجيمر على الويندوز، بالعربي</h1>
-      <p class="lead">فريمات أنضف، خطوات أوضح في السماعة، لقطاتك محفوظة حتى لو ماكنتش بتسجّل، ومساعد بيشغّل الجهاز بالكلام. كل برنامج له نسخة مجانية تجربها على جهازك الأول، والكاملة بتدفعها مرة واحدة من غير اشتراك.</p>
+      <span class="eyebrow"><i></i>4 APPS · WINDOWS 10 / 11 · AR / EN</span>
+      <h1 data-en="Your PC, at <em>full power</em> for every match">جهازك بكامل قوته <em>في كل ماتش</em></h1>
+      <p class="lead" data-en="Smoother frames, clearer footsteps, every clutch saved even when you weren't recording, and an assistant that runs your PC by voice. Every app has a free version, and the full one is a single payment.">فريمات أنضف، خطوات أوضح في السماعة، كل لقطة حلوة محفوظة حتى لو ماكنتش بتسجّل، ومساعد بيشغّل الجهاز بالكلام. كل برنامج له نسخة مجانية، والكاملة بتدفعها مرة واحدة.</p>
+      <div class="typed" aria-live="off"><span class="c" id="tw-app">LAGCATCHR</span><span id="tw-text">FPS + 1% LOW</span><span class="caret" aria-hidden="true"></span></div>
       <div class="cta">
-        <a class="btn" href="#order" style="--a: var(--fg)">اطلب النسخة الكاملة</a>
-        <a class="btn ghost" href="#lagcatchr">شوف البرامج</a>
+        <a class="btn big" href="#lagcatchr" style="--a: var(--rep)" data-en="Download free">نزّل ببلاش</a>
+        <a class="btn big ghost" href="#order" data-en="Get the full version">اشتري الكاملة</a>
       </div>
+      <ul class="chips">
+        <li data-en="Free to try">تجربة ببلاش</li>
+        <li data-en="No subscription">من غير اشتراك</li>
+        <li data-en="Arabic and English">عربي وإنجليزي</li>
+        <li data-en="Undo with one button">رجوع بزرار واحد</li>
+      </ul>
     </div>
-    <div class="boot" aria-label="البرامج الأربعة">
-      <div class="row"><b style="color: var(--lag)">&gt; LAGCATCHR</b><span>FPS + 1% LOW</span><span class="ok">OK</span></div>
-      <div class="row"><b style="color: var(--rep)">&gt; REPLAYCLUTCH</b><span>LAST 60 s IN RAM</span><span class="ok">OK</span></div>
-      <div class="row"><b style="color: var(--step)">&gt; STEPCLUTCH</b><span>17 GAME PROFILES</span><span class="ok">OK</span></div>
-      <div class="row"><b style="color: var(--dark)">&gt; DARKMATE</b><span>"HEY LOL"</span><span class="ok">OK</span></div>
-      <div class="row"><span>&gt; WINDOWS 10 / 11 · AR / EN</span><span class="caret" aria-hidden="true"></span></div>
+    <div class="deck" aria-label="Screenshots">
+      <figure style="--a: var(--dark)"><img src="img/darkmate.jpg" width="1265" height="762" alt="DarkMate"><figcaption>DARKMATE</figcaption></figure>
+      <figure style="--a: var(--step)"><img src="img/stepclutch.jpg" width="1105" height="568" alt="StepClutch"><figcaption>STEPCLUTCH</figcaption></figure>
+      <figure style="--a: var(--rep)"><img src="img/replayclutch.jpg" width="1105" height="700" alt="ReplayClutch"><figcaption>REPLAYCLUTCH</figcaption></figure>
+      <figure style="--a: var(--lag)"><img src="img/lagcatchr.jpg" width="1105" height="700" alt="LagCatchr"><figcaption>LAGCATCHR</figcaption></figure>
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="row" id="ticker"></div>
+  </div>
+
   <div class="wrap apps">
+    <div class="head">
+      <p class="k">THE LOADOUT</p>
+      <h2 data-en="Four tools. One gaming PC.">4 أدوات. جهاز جيمنج واحد.</h2>
+      <p data-en="Try any of them free on your own PC first. If you like it, the full version unlocks with a key in minutes.">جرّب أي واحد منهم ببلاش على جهازك الأول. لو عجبك، الكاملة بتتفتح بمفتاح في دقايق.</p>
+    </div>
+
     <section class="app" id="lagcatchr" style="--a: var(--lag)">
       <div class="shot">
-        <img src="img/lagcatchr.jpg" width="1105" height="700" alt="الشاشة الرئيسية في LagCatchr: عدادات المعالج والكارت والرام والحرارة">
-        <img class="chip" src="img/lagcatchr-overlay.png" alt="عدّاد الفريمات فوق اللعبة">
+        <img src="img/lagcatchr.jpg" width="1105" height="700" loading="lazy" alt="LagCatchr" data-en-alt="LagCatchr home: CPU, GPU, RAM and temperature gauges">
+        <img class="chip" src="img/lagcatchr-overlay.png" alt="FPS overlay">
       </div>
       <div class="info">
-        <p class="kicker">LAGCATCHR · ظبط الويندوز للألعاب</p>
-        <h2>اعرف الفريمات بتروح فين، ورجّعها</h2>
-        <p class="desc">بيقيس الفريمات و"أقل 1%" على لعبتك قبل وبعد أي تظبيط، وبيقولك بعد كل ماتش التقطيع جه منين: برنامج شغال، تحميل، خدمة ويندوز، ولا الحرارة.</p>
+        <p class="tag"><span class="ico">⚡</span>LAGCATCHR</p>
+        <h3 data-en="Find where your frames go, and get them back">اعرف الفريمات بتروح فين، ورجّعها</h3>
+        <p class="desc" data-en="Measures FPS and the 1% low in your own game before and after every tweak, and after each match tells you what caused the stutter: a program, a download, a Windows service, or heat.">بيقيس الفريمات و"أقل 1%" على لعبتك قبل وبعد أي تظبيط، وبعد كل ماتش بيقولك التقطيع جه منين: برنامج، تحميل، خدمة ويندوز، ولا الحرارة.</p>
         <ul class="feat">
-          <li>عدّاد فريمات فوق اللعبة بـ <span class="latin">Ctrl+Shift+F11</span></li>
-          <li>الفحص الذكي: 3 ثواني ويصلّح اللي بيقطّع بضغطة</li>
-          <li>تقرير بعد كل ماتش بدرجة من <span class="latin">S</span> لـ <span class="latin">D</span></li>
-          <li>كل تحسين مشروح، وزرار واحد بيرجّع كل حاجة زي ما كانت</li>
+          <li data-en="FPS counter over the game with <span class='latin'>Ctrl+Shift+F11</span>">عدّاد فريمات فوق اللعبة بـ <span class="latin">Ctrl+Shift+F11</span></li>
+          <li data-en="Smart scan: 3 seconds, one-click fixes for what makes games stutter">الفحص الذكي: 3 ثواني ويصلّح اللي بيقطّع بضغطة</li>
+          <li data-en="A report after every match, graded <span class='latin'>S</span> to <span class='latin'>D</span>">تقرير بعد كل ماتش بدرجة من <span class="latin">S</span> لـ <span class="latin">D</span></li>
+          <li data-en="Every tweak explained, and one button puts everything back">كل تحسين مشروح، وزرار واحد بيرجّع كل حاجة زي ما كانت</li>
         </ul>
         <div class="tiers">
-          <div class="tier"><h3>مجاني</h3><p>فحص الجهاز والنت، العدّاد فوق اللعبة، التحسينات الآمنة، التنظيف، والاسترجاع.</p></div>
-          <div class="tier"><h3>الكامل</h3><p>أقصى أداء، التعزيز التلقائي وقت اللعب، سبب كل تقطيع، تنبيهات الحرارة، ومعمل التعديلات.</p></div>
+          <div class="tier"><h4>FREE</h4><p data-en="PC and network check, in-game counter, safe tweaks, cleanup and restore.">فحص الجهاز والنت، العدّاد فوق اللعبة، التحسينات الآمنة، التنظيف، والاسترجاع.</p></div>
+          <div class="tier"><h4>FULL</h4><p data-en="Max performance, automatic boost while you play, the cause of every stutter, heat alerts and the tweak lab.">أقصى أداء، تعزيز تلقائي وقت اللعب، سبب كل تقطيع، تنبيهات الحرارة، ومعمل التعديلات.</p></div>
         </div>
         <div class="buy">
-          <a class="btn" href="https://david-tech.itch.io/lagcatchr" target="_blank" rel="noopener">نزّل المجانية</a>
-          <button class="btn ghost" type="button" data-add="lagcatchr">ضيفه للطلب</button>
-          <span class="price"><span data-price="lagcatchr"></span> <small>جنيه</small></span>
+          <a class="btn" style="--a: var(--lag)" href="https://david-tech.itch.io/lagcatchr" target="_blank" rel="noopener" data-en="Download free">نزّل ببلاش</a>
+          <button class="btn ghost" style="--a: var(--lag)" type="button" data-add="lagcatchr" data-en="Add to order">ضيفه للطلب</button>
+          <span class="price"><span data-price="lagcatchr"></span> <small data-en="EGP">جنيه</small></span>
         </div>
-        <p class="req">ويندوز 10 و 11 · كروت NVIDIA و AMD و Intel · مرة واحدة لجهاز واحد</p>
+        <p class="req" data-en="Windows 10 and 11 · NVIDIA, AMD and Intel · one PC, one payment">ويندوز 10 و 11 · كروت NVIDIA و AMD و Intel · مرة واحدة لجهاز واحد</p>
       </div>
     </section>
 
     <section class="app rev" id="replayclutch" style="--a: var(--rep)">
       <div class="shot">
-        <img src="img/replayclutch.jpg" width="1105" height="700" loading="lazy" alt="ReplayClutch: الريبلاي والتسجيل وآخر لقطة">
+        <img src="img/replayclutch.jpg" width="1105" height="700" loading="lazy" alt="ReplayClutch" data-en-alt="ReplayClutch: instant replay, recording and latest clip">
       </div>
       <div class="info">
-        <p class="kicker">REPLAYCLUTCH · ريبلاي وتسجيل وبث</p>
-        <h2>اللقطة الحلوة مش هتضيع تاني</h2>
-        <p class="desc">شغّال في الخلفية وماسك آخر دقيقة من لعبك في الرام. حصلت لقطة؟ دوس <span class="latin">Ctrl+F8</span> وتتحفظ، حتى لو ماكنتش بتسجّل.</p>
+        <p class="tag"><span class="ico">⏺</span>REPLAYCLUTCH</p>
+        <h3 data-en="That clutch won't get lost again">اللقطة الحلوة مش هتضيع تاني</h3>
+        <p class="desc" data-en="Runs in the background holding the last minute of your game in memory. Big play? Press <span class='latin'>Ctrl+F8</span> and it's saved, even if you weren't recording.">شغّال في الخلفية وماسك آخر دقيقة من لعبك في الرام. حصلت لقطة؟ دوس <span class="latin">Ctrl+F8</span> وتتحفظ، حتى لو ماكنتش بتسجّل.</p>
         <ul class="feat">
-          <li>بيشتغل لوحده أول ما اللعبة تفتح، ويقف لما تقفلها</li>
-          <li>تسجيل من غير حد وقت ومن غير علامة مائية</li>
-          <li>قص وتصدير بحجم Discord أو GIF من جوه البرنامج</li>
-          <li>بيصوّر بكارت الشاشة نفسه، فاللعبة متتأثرش كتير</li>
+          <li data-en="Starts by itself when a game opens and stops when it closes">بيشتغل لوحده أول ما اللعبة تفتح، ويقف لما تقفلها</li>
+          <li data-en="Recording with no time limit and no watermark">تسجيل من غير حد وقت ومن غير علامة مائية</li>
+          <li data-en="Trim and export at Discord size or as a GIF inside the app">قص وتصدير بحجم Discord أو GIF من جوه البرنامج</li>
+          <li data-en="Uses your graphics card's encoder, so the game keeps its frame rate">بيصوّر بإنكودر كارت الشاشة، فاللعبة متتأثرش</li>
         </ul>
         <div class="tiers">
-          <div class="tier"><h3>مجاني</h3><p>ريبلاي 60 ثانية، 1080p و 60 فريم، تسجيل، صور، قص، و GIF.</p></div>
-          <div class="tier"><h3>الكامل</h3><p>بث مباشر، ريبلاي لحد 10 دقايق، 120 فريم، مونتاج، سلو موشن، وفيديو عمودي لـ TikTok.</p></div>
+          <div class="tier"><h4>FREE</h4><p data-en="60-second replay, 1080p at 60 FPS, recording, screenshots, trimming and GIF.">ريبلاي 60 ثانية، 1080p و 60 فريم، تسجيل، صور، قص، و GIF.</p></div>
+          <div class="tier"><h4>FULL</h4><p data-en="Live streaming, replay up to 10 minutes, 120 FPS, montages, slow motion and vertical video for TikTok.">بث مباشر، ريبلاي لحد 10 دقايق، 120 فريم، مونتاج، سلو موشن، وفيديو عمودي لـ TikTok.</p></div>
         </div>
         <div class="buy">
-          <a class="btn" href="https://github.com/1David831/replayclutch" target="_blank" rel="noopener">نزّل المجانية</a>
-          <button class="btn ghost" type="button" data-add="replayclutch">ضيفه للطلب</button>
-          <span class="price"><span data-price="replayclutch"></span> <small>جنيه</small></span>
+          <a class="btn" style="--a: var(--rep)" href="https://github.com/1David831/replayclutch" target="_blank" rel="noopener" data-en="Download free">نزّل ببلاش</a>
+          <button class="btn ghost" style="--a: var(--rep)" type="button" data-add="replayclutch" data-en="Add to order">ضيفه للطلب</button>
+          <span class="price"><span data-price="replayclutch"></span> <small data-en="EGP">جنيه</small></span>
         </div>
-        <p class="req">ويندوز 10 (1903 أو أحدث) و 11 · من غير صلاحيات أدمن</p>
+        <p class="req" data-en="Windows 10 (1903 or newer) and 11 · no admin rights needed">ويندوز 10 (1903 أو أحدث) و 11 · من غير صلاحيات أدمن</p>
       </div>
     </section>
 
     <section class="app" id="stepclutch" style="--a: var(--step)">
       <div class="shot">
-        <img src="img/stepclutch.jpg" width="1105" height="568" loading="lazy" alt="StepClutch: عدادات الخطوات والبيز وبروفايلات الألعاب">
+        <img src="img/stepclutch.jpg" width="1105" height="568" loading="lazy" alt="StepClutch" data-en-alt="StepClutch: footsteps and bass gauges and game profiles">
       </div>
       <div class="info">
-        <p class="kicker">STEPCLUTCH · صوت السماعة لكل لعبة</p>
-        <h2>اسمع الخطوة قبل ما تشوف صاحبها</h2>
-        <p class="desc">بيرفع الخطوات والتعمير ويوطّي الزنّة اللي مغطية عليهم، بإعداد جاهز لكل لعبة. وبيصحّح صوت سماعتك نفسها لو موديلها معروف.</p>
+        <p class="tag"><span class="ico">🎧</span>STEPCLUTCH</p>
+        <h3 data-en="Hear the step before you see the player">اسمع الخطوة قبل ما تشوف صاحبها</h3>
+        <p class="desc" data-en="Raises footsteps and reloads and lowers the rumble that hides them, with a ready setup for each game. It also corrects your headset's own sound when the model is known.">بيرفع الخطوات والتعمير ويوطّي الزنّة اللي مغطية عليهم، بإعداد جاهز لكل لعبة. وبيصحّح صوت سماعتك نفسها لو موديلها معروف.</p>
         <ul class="feat">
-          <li>17 بروفايل جاهز: PUBG و Valorant و CS2 و Warzone وغيرهم</li>
-          <li>"اسمع من غيره" بنفس العلو، عشان تحكم بودنك</li>
-          <li>مكسر برامج: صوت اللعبة قصاد صوت Discord</li>
-          <li>كتم المايك وتبديل السماعة باختصار من جوه اللعبة</li>
+          <li data-en="17 ready profiles: PUBG, Valorant, CS2, Warzone and more">17 بروفايل جاهز: PUBG و Valorant و CS2 و Warzone وغيرهم</li>
+          <li data-en="“Hear without it” at the same loudness, so your ears decide">"اسمع من غيره" بنفس العلو، عشان تحكم بودنك</li>
+          <li data-en="App mixer: game sound against Discord">مكسر برامج: صوت اللعبة قصاد صوت Discord</li>
+          <li data-en="Mic mute and headset switching with a shortcut in game">كتم المايك وتبديل السماعة باختصار من جوه اللعبة</li>
         </ul>
         <div class="tiers">
-          <div class="tier"><h3>مجاني</h3><p>كل بروفايلات الألعاب، الإيكولايزر، المكسر، كتم المايك، والمقارنة.</p></div>
-          <div class="tier"><h3>الكامل</h3><p>تبديل تلقائي مع كل لعبة، اختبار سمع لكذا سماعة، ظبط المايك، وحفظ بروفايلاتك ومشاركتها.</p></div>
+          <div class="tier"><h4>FREE</h4><p data-en="All game profiles, the equalizer, the mixer, mic mute and compare.">كل بروفايلات الألعاب، الإيكولايزر، المكسر، كتم المايك، والمقارنة.</p></div>
+          <div class="tier"><h4>FULL</h4><p data-en="Auto switching with each game, hearing test for several headsets, mic tuning, and saving and sharing your profiles.">تبديل تلقائي مع كل لعبة، اختبار سمع لكذا سماعة، ظبط المايك، وحفظ بروفايلاتك ومشاركتها.</p></div>
         </div>
         <div class="buy">
-          <a class="btn" href="https://github.com/1David831/stepclutch" target="_blank" rel="noopener">نزّل المجانية</a>
-          <button class="btn ghost" type="button" data-add="stepclutch">ضيفه للطلب</button>
-          <span class="price"><span data-price="stepclutch"></span> <small>جنيه</small></span>
+          <a class="btn" style="--a: var(--step)" href="https://github.com/1David831/stepclutch" target="_blank" rel="noopener" data-en="Download free">نزّل ببلاش</a>
+          <button class="btn ghost" style="--a: var(--step)" type="button" data-add="stepclutch" data-en="Add to order">ضيفه للطلب</button>
+          <span class="price"><span data-price="stepclutch"></span> <small data-en="EGP">جنيه</small></span>
         </div>
-        <p class="req">ويندوز 10 و 11 · محتاج Equalizer APO المجاني، والبرنامج بيوريك تسطّبه إزاي</p>
+        <p class="req" data-en="Windows 10 and 11 · needs the free Equalizer APO, and the app shows you how to install it">ويندوز 10 و 11 · محتاج Equalizer APO المجاني، والبرنامج بيوريك تسطّبه إزاي</p>
       </div>
     </section>
 
     <section class="app rev" id="darkmate" style="--a: var(--dark)">
       <div class="shot">
-        <img src="img/darkmate.jpg" width="1265" height="762" loading="lazy" alt="DarkMate: مساعد بيقرا حالة الجهاز ويطلب موافقة قبل أي أمر">
+        <img src="img/darkmate.jpg" width="1265" height="762" loading="lazy" alt="DarkMate" data-en-alt="DarkMate: an assistant that reads the PC and asks before any command">
       </div>
       <div class="info">
-        <p class="kicker">DARKMATE · مساعد الجهاز بالذكاء الاصطناعي</p>
-        <h2>كلّم الجهاز بالمصري، وهو يعمل</h2>
-        <p class="desc">مساعد زي جارفيس بس على جهازك: بيفتح البرامج، بيقرا حالة الجهاز، بيشغّل وضع اللعب، وبيسأل الأول قبل أي حاجة ممكن تضر. المخ شغال على جهازك ببلاش، من غير اشتراك ولا مفتاح.</p>
+        <p class="tag"><span class="ico">◉</span>DARKMATE</p>
+        <h3 data-en="Talk to your PC, and it gets it done">كلّم الجهاز بالمصري، وهو يعمل</h3>
+        <p class="desc" data-en="An assistant like Jarvis, on your own PC: it opens apps, reads your PC's status, turns on game mode, and asks first before anything risky. Its brain runs free on your PC, with no subscription and no key.">مساعد زي جارفيس على جهازك: بيفتح البرامج، بيقرا حالة الجهاز، بيشغّل وضع اللعب، وبيسأل الأول قبل أي حاجة ممكن تضر. المخ شغال على جهازك ببلاش، من غير اشتراك ولا مفتاح.</p>
         <ul class="feat">
-          <li>عربي وإنجليزي مع بعض، بالكتابة أو بالصوت</li>
-          <li>كلمة تشغيل: قول <span class="latin">"Hey Lol"</span> من أي مكان</li>
-          <li>بيقرا تقارير LagCatchr ويقولك الماتش قطّع ليه</li>
-          <li>أي أمر خطير بيظهرلك تشوفه وتوافق عليه الأول</li>
+          <li data-en="Arabic and English together, typed or spoken">عربي وإنجليزي مع بعض، بالكتابة أو بالصوت</li>
+          <li data-en="Wake word: say <span class='latin'>“Hey Lol”</span> from anywhere">كلمة تشغيل: قول <span class="latin">"Hey Lol"</span> من أي مكان</li>
+          <li data-en="Reads LagCatchr reports and tells you why a match stuttered">بيقرا تقارير LagCatchr ويقولك الماتش قطّع ليه</li>
+          <li data-en="Any risky command shows up for you to approve first">أي أمر خطير بيظهرلك توافق عليه الأول</li>
         </ul>
         <div class="tiers">
-          <div class="tier"><h3>مجاني</h3><p>الشات، فتح البرامج، الميديا، حالة الجهاز، التذكيرات، وتقارير الماتشات.</p></div>
-          <div class="tier"><h3>الكامل</h3><p>الصوت وكلمة التشغيل، وضع اللعب، أوامر PowerShell، تنظيف وإدارة الملفات، وشوف شاشتي.</p></div>
+          <div class="tier"><h4>FREE</h4><p data-en="Chat, opening apps, media, PC status, reminders and match reports.">الشات، فتح البرامج، الميديا، حالة الجهاز، التذكيرات، وتقارير الماتشات.</p></div>
+          <div class="tier"><h4>FULL</h4><p data-en="Voice and the wake word, game mode, PowerShell, cleanup and file tools, and “look at my screen”.">الصوت وكلمة التشغيل، وضع اللعب، أوامر PowerShell، تنظيف وإدارة الملفات، و"شوف شاشتي".</p></div>
         </div>
         <div class="buy">
-          <button class="btn" type="button" data-ask="darkmate">اطلب النسخة المجانية</button>
-          <button class="btn ghost" type="button" data-add="darkmate">ضيفه للطلب</button>
-          <span class="price"><span data-price="darkmate"></span> <small>جنيه</small></span>
+          <button class="btn" style="--a: var(--dark)" type="button" data-ask="darkmate" data-en="Ask for the free version">اطلب النسخة المجانية</button>
+          <button class="btn ghost" style="--a: var(--dark)" type="button" data-add="darkmate" data-en="Add to order">ضيفه للطلب</button>
+          <span class="price"><span data-price="darkmate"></span> <small data-en="EGP">جنيه</small></span>
         </div>
-        <p class="req">ويندوز 10 و 11 · رام 16 جيجا أو أكتر للمخ المجاني · كارت NVIDIA بيخلي الصوت أسرع</p>
+        <p class="req" data-en="Windows 10 and 11 · 16 GB RAM or more for the free brain · an NVIDIA card makes the voice faster">ويندوز 10 و 11 · رام 16 جيجا أو أكتر للمخ المجاني · كارت NVIDIA بيخلي الصوت أسرع</p>
       </div>
+    </section>
+
+    <section class="bundle" aria-label="Bundle">
+      <div>
+        <h2 data-en="The full loadout: all four">العدّة كاملة: الأربعة مع بعض</h2>
+        <p data-en="Frames, sound, clips and an assistant, each full version on one PC. One payment, no subscription.">فريمات، صوت، لقطات، ومساعد. النسخ الكاملة كلها لجهاز واحد، بدفعة واحدة ومن غير اشتراك.</p>
+        <div class="cta" style="margin-top: 16px"><button class="btn big" type="button" id="bundle-btn" style="--a: var(--fg)" data-en="Get all four">خد الأربعة</button></div>
+      </div>
+      <div class="deal"><div class="old"><span id="full-sum"></span> <span data-en="EGP">جنيه</span></div><div class="new"><span id="bundle-sum"></span> <small data-en="EGP">جنيه</small></div></div>
     </section>
   </div>
 
   <section class="wrap order" id="order">
     <div>
-      <h2>اشتري النسخة الكاملة</h2>
-      <p style="color: var(--muted); margin-top: 8px;">جرّب المجانية الأول على جهازك. لو عجبتك، الكاملة بتدفعها مرة واحدة ومفتاحها لجهاز واحد.</p>
+      <div class="head" style="margin-bottom: 0">
+        <p class="k">CHECKOUT</p>
+        <h2 data-en="Get the full version">اشتري النسخة الكاملة</h2>
+        <p data-en="Try the free version on your PC first. If you like it, you pay once and the key works on one PC.">جرّب المجانية الأول على جهازك. لو عجبتك، الكاملة بتدفعها مرة واحدة ومفتاحها لجهاز واحد.</p>
+      </div>
       <ol class="steps">
-        <li><p><b>اختار البرامج</b> من هنا، والإجمالي بيتحسب لوحده. الأربعة مع بعض أرخص.</p></li>
-        <li><p><b>حوّل المبلغ</b> على إنستاباي أو محفظة الموبايل، وخد صورة من التحويل.</p></li>
-        <li><p><b>ابعت على واتساب</b> صورة التحويل و"كود الجهاز" من صفحة التفعيل في البرنامج.</p></li>
-        <li><p><b>المفتاح يوصلك</b> في نفس اليوم. تلصقه في صفحة التفعيل وخلاص.</p></li>
+        <li><p data-en="<b>Pick the apps</b> here and the total adds up by itself. All four together cost less.">  <b>اختار البرامج</b> من هنا والإجمالي بيتحسب لوحده. الأربعة مع بعض أرخص.</p></li>
+        <li><p data-en="<b>Send the order on WhatsApp</b> and you'll get the transfer details (InstaPay or mobile wallet).">  <b>ابعت الطلب على واتساب</b> وهيوصلك بيانات التحويل (إنستاباي أو محفظة).</p></li>
+        <li><p data-en="<b>Send the transfer screenshot</b> and the “PC code” from the app's activation page.">  <b>ابعت صورة التحويل</b> و"كود الجهاز" من صفحة التفعيل في البرنامج.</p></li>
+        <li><p data-en="<b>Your key arrives</b> the same day. Paste it on the activation page and you're done.">  <b>المفتاح يوصلك</b> في نفس اليوم. تلصقه في صفحة التفعيل وخلاص.</p></li>
       </ol>
-      <p style="color: var(--muted); margin-top: 16px; font-size: 14px;">لو البرنامج ماشتغلش على جهازك خلال 14 يوم من الشرا، فلوسك بترجع.</p>
+      <p style="color: var(--muted); margin-top: 16px; font-size: 14px;" data-en="If an app doesn't work on your PC within 14 days of buying, you get your money back.">لو البرنامج ماشتغلش على جهازك خلال 14 يوم من الشرا، فلوسك بترجع.</p>
     </div>
-    <form class="cart" id="cart" aria-label="الطلب">
+    <form class="cart" id="cart" aria-label="Order">
       <div class="pick" id="pick"></div>
-      <div class="total"><span>الإجمالي</span><span class="note" id="save"></span><span class="sum"><span id="sum">0</span> <small style="font: 500 14px var(--body); color: var(--muted)">جنيه</small></span></div>
+      <div class="total"><span data-en="Total">الإجمالي</span><span class="note" id="save"></span><span class="sum"><span id="sum">0</span> <small style="font: 500 14px var(--body); color: var(--muted)" data-en="EGP">جنيه</small></span></div>
       <div class="pay" id="pay"></div>
       <div class="msg" id="msg" aria-live="polite"></div>
       <div class="actions">
-        <a class="btn" id="wa" style="--a: var(--good)" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
-        <button class="btn ghost" type="button" id="copy">انسخ الرسالة</button>
-        <span class="copied" id="copied" hidden>اتنسخت</span>
+        <a class="btn" id="wa" style="--a: #25d366" target="_blank" rel="noopener" data-en="Send the order on WhatsApp">ابعت الطلب على واتساب</a>
+        <button class="btn ghost" type="button" id="copy" data-en="Copy message">انسخ الرسالة</button>
+        <span class="copied" id="copied" hidden data-en="Copied">اتنسخت</span>
       </div>
     </form>
   </section>
 
   <section class="wrap faq" id="faq">
-    <h2>أسئلة بتتسأل كتير</h2>
-    <details><summary>ويندوز بيقولي "Windows protected your PC"، ده فيروس؟</summary><p>لأ. ده بيظهر لأي برنامج جديد لسه مش موقّع بشهادة مدفوعة. نزّل من الروابط اللي هنا بس، وتقدر تفحص الملف على VirusTotal. لو مطمّن دوس More info وبعدها Run anyway. متقفلش حماية جهازك عشان أي برنامج.</p></details>
-    <details><summary>هل البرامج دي ممكن تعمل باند في اللعبة؟</summary><p>البرامج مش بتلمس ملفات الألعاب ولا ذاكرتها، وبتشتغل من برا اللعبة زي أي برنامج ويندوز. لو بتلعب بطولات، راجع قوانينها بخصوص برامج الصوت والعدّادات.</p></details>
-    <details><summary>هل بيزوّد الفريمات أكيد؟</summary><p>على حسب جهازك. LagCatchr بيقيس قبل وبعد على لعبتك عشان تشوف الفرق الحقيقي بنفسك، حتى لو صغير، ولو مفيش فرق بيقولك.</p></details>
-    <details><summary>المفتاح ينفع على كذا جهاز؟</summary><p>كل مفتاح لجهاز واحد، ومربوط بكود الجهاز اللي بتبعته. لو غيّرت جهازك كلّمنا على واتساب.</p></details>
-    <details><summary>فيه اشتراك شهري؟</summary><p>لأ. بتدفع مرة واحدة، والتحديثات بتوصلك من جوه البرنامج.</p></details>
+    <div class="head"><p class="k">FAQ</p><h2 data-en="Questions people ask">أسئلة بتتسأل كتير</h2></div>
+    <details><summary data-en="Windows says “Windows protected your PC”. Is it a virus?">ويندوز بيقولي "Windows protected your PC"، ده فيروس؟</summary><p data-en="No. Windows shows that for any new app that isn't signed with a paid certificate yet. Download only from the links here, and you can scan the file on VirusTotal. If you trust it, press More info, then Run anyway. Never turn off your PC's protection for any app.">لأ. ده بيظهر لأي برنامج جديد لسه مش موقّع بشهادة مدفوعة. نزّل من الروابط اللي هنا بس، وتقدر تفحص الملف على VirusTotal. لو مطمّن دوس More info وبعدها Run anyway. متقفلش حماية جهازك عشان أي برنامج.</p></details>
+    <details><summary data-en="Can these apps get me banned in a game?">هل البرامج دي ممكن تعمل باند في اللعبة؟</summary><p data-en="The apps never touch game files or game memory; they run outside the game like any Windows app. If you play tournaments, check their rules about audio software and overlays.">البرامج مش بتلمس ملفات الألعاب ولا ذاكرتها، وبتشتغل من برا اللعبة زي أي برنامج ويندوز. لو بتلعب بطولات، راجع قوانينها بخصوص برامج الصوت والعدّادات.</p></details>
+    <details><summary data-en="Will it raise my FPS for sure?">هل بيزوّد الفريمات أكيد؟</summary><p data-en="It depends on your PC. LagCatchr measures before and after in your own game so you see the real difference yourself, even a small one, and it tells you when there isn't any.">على حسب جهازك. LagCatchr بيقيس قبل وبعد على لعبتك عشان تشوف الفرق الحقيقي بنفسك، حتى لو صغير، ولو مفيش فرق بيقولك.</p></details>
+    <details><summary data-en="Does one key work on several PCs?">المفتاح ينفع على كذا جهاز؟</summary><p data-en="Each key is for one PC and is tied to the PC code you send. If you change your PC, message us on WhatsApp.">كل مفتاح لجهاز واحد، ومربوط بكود الجهاز اللي بتبعته. لو غيّرت جهازك كلّمنا على واتساب.</p></details>
+    <details><summary data-en="Is there a monthly subscription?">فيه اشتراك شهري؟</summary><p data-en="No. You pay once, and updates reach you inside the app.">لأ. بتدفع مرة واحدة، والتحديثات بتوصلك من جوه البرنامج.</p></details>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">برامج عربية معمولة في مصر للي بيلعب على الكمبيوتر · David Tech · <a href="privacy.html">سياسة الخصوصية</a></div>
+  <div class="wrap"><span data-en="Arabic apps made in Egypt for PC gamers">برامج عربية معمولة في مصر للي بيلعب على الكمبيوتر</span> · David Tech · <a href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a></div>
 </footer>
 
+<a class="wa" id="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span data-en="Order on WhatsApp">اطلب على واتساب</span>
+</a>
+
 <script>
-// ---- change these four lines: your WhatsApp number (country code, no +), InstaPay address, wallet number, and prices in EGP
+// ---- your WhatsApp number (country code, no +), InstaPay address, wallet number, and prices in EGP
 const SHOP = { whatsapp: "201278336108", instapay: "", wallet: "" };
 const PRICES = { lagcatchr: 400, replayclutch: 400, stepclutch: 400, darkmate: 400 };
 const BUNDLE = 1100; // all four together
@@ -324,8 +414,24 @@ const BUNDLE = 1100; // all four together
 const NAMES = { lagcatchr: "LagCatchr", replayclutch: "ReplayClutch", stepclutch: "StepClutch", darkmate: "DarkMate" };
 const COLORS = { lagcatchr: "var(--lag)", replayclutch: "var(--rep)", stepclutch: "var(--step)", darkmate: "var(--dark)" };
 const $ = s => document.querySelector(s);
-document.querySelectorAll("[data-price]").forEach(e => e.textContent = PRICES[e.dataset.price]);
+const FULL = Object.values(PRICES).reduce((a, b) => a + b, 0);
+let lang = "ar";
+const T = (ar, en) => lang === "en" ? en : ar;
 
+// ---- language
+function applyLang(l) {
+  lang = l; const root = document.documentElement; root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en]").forEach(el => { if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML; el.innerHTML = l === "en" ? el.dataset.en : el.dataset.ar; });
+  document.querySelectorAll("[data-en-alt]").forEach(el => { if (el.dataset.arAlt === undefined) el.dataset.arAlt = el.alt; el.alt = l === "en" ? el.dataset.enAlt : el.dataset.arAlt; });
+  const b = $("#lang"); b.textContent = l === "en" ? "ع" : "EN"; b.setAttribute("aria-label", l === "en" ? "العربية" : "English");
+  try { localStorage.setItem("dt-lang", l); } catch (e) {}
+  renderPay(); update();
+}
+$("#lang").addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar"));
+
+// ---- prices and order
+document.querySelectorAll("[data-price]").forEach(e => e.textContent = PRICES[e.dataset.price]);
+$("#full-sum").textContent = FULL; $("#bundle-sum").textContent = BUNDLE;
 const pick = $("#pick");
 for (const id of Object.keys(NAMES)) {
   const l = document.createElement("label"); l.style.setProperty("--a", COLORS[id]);
@@ -333,29 +439,64 @@ for (const id of Object.keys(NAMES)) {
   pick.appendChild(l);
 }
 const chosen = () => [...pick.querySelectorAll("input:checked")].map(i => i.value);
+const waLink = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 function update() {
   const c = chosen(); const full = c.reduce((s, id) => s + PRICES[id], 0); const all = c.length === 4;
   const sum = all ? BUNDLE : full; $("#sum").textContent = sum;
-  $("#save").textContent = all ? `وفّرت ${full - BUNDLE} جنيه` : "";
-  const text = c.length ? `السلام عليكم، عايز أشتري النسخة الكاملة من: ${c.map(id => NAMES[id]).join(" و ")}.\nالإجمالي: ${sum} جنيه.\nهبعت صورة التحويل وكود الجهاز من صفحة التفعيل.` : "اختار برنامج واحد على الأقل.";
+  $("#save").textContent = all ? T(`وفّرت ${full - BUNDLE} جنيه`, `You save ${full - BUNDLE} EGP`) : "";
+  const names = c.map(id => NAMES[id]).join(T(" و ", ", "));
+  const text = c.length ? T(`السلام عليكم، عايز أشتري النسخة الكاملة من: ${names}.\nالإجمالي: ${sum} جنيه.\nهبعت صورة التحويل وكود الجهاز من صفحة التفعيل.`, `Hi, I'd like the full version of: ${names}.\nTotal: ${sum} EGP.\nI'll send the transfer screenshot and the PC code from the activation page.`) : T("اختار برنامج واحد على الأقل.", "Pick at least one app.");
   $("#msg").textContent = text;
   const wa = $("#wa");
-  if (SHOP.whatsapp && c.length) { wa.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`; wa.removeAttribute("aria-disabled"); wa.style.opacity = ""; wa.style.pointerEvents = ""; }
-  else { wa.removeAttribute("href"); wa.setAttribute("aria-disabled", "true"); wa.style.opacity = ".45"; wa.style.pointerEvents = "none"; }
+  if (SHOP.whatsapp && c.length) { wa.href = waLink(text); wa.style.opacity = ""; wa.style.pointerEvents = ""; wa.removeAttribute("aria-disabled"); }
+  else { wa.removeAttribute("href"); wa.style.opacity = ".45"; wa.style.pointerEvents = "none"; wa.setAttribute("aria-disabled", "true"); }
+  $("#wa-float").href = waLink(T("السلام عليكم، عندي سؤال عن برامج David Tech.", "Hi, I have a question about the David Tech apps."));
 }
-const line = (label, v) => v ? `<div>${label}: <span class="v">${v}</span></div>` : "";
-$("#pay").innerHTML = line("واتساب", SHOP.whatsapp && "0" + SHOP.whatsapp.slice(2)) + line("إنستاباي", SHOP.instapay) + line("محفظة الموبايل", SHOP.wallet)
-  + (SHOP.instapay || SHOP.wallet ? "" : "<div>تفاصيل التحويل (إنستاباي أو محفظة) بتوصلك على واتساب مع تأكيد الطلب.</div>");
+function renderPay() {
+  const line = (label, v) => v ? `<div>${label}: <span class="v">${v}</span></div>` : "";
+  $("#pay").innerHTML = line(T("واتساب", "WhatsApp"), SHOP.whatsapp && "+" + SHOP.whatsapp) + line(T("إنستاباي", "InstaPay"), SHOP.instapay) + line(T("محفظة الموبايل", "Mobile wallet"), SHOP.wallet)
+    + (SHOP.instapay || SHOP.wallet ? "" : `<div>${T("بيانات التحويل (إنستاباي أو محفظة) بتوصلك على واتساب مع تأكيد الطلب.", "Transfer details (InstaPay or mobile wallet) come on WhatsApp with your order confirmation.")}</div>`);
+}
+const goOrder = () => $("#order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 pick.addEventListener("change", update);
-document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => { const i = $("#pick-" + b.dataset.add); i.checked = true; update(); $("#order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
-document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => { $("#msg").textContent = "السلام عليكم، عايز أجرب النسخة المجانية من DarkMate."; $("#order").scrollIntoView(); }));
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => { $("#pick-" + b.dataset.add).checked = true; update(); goOrder(); }));
+$("#bundle-btn").addEventListener("click", () => { pick.querySelectorAll("input").forEach(i => i.checked = true); update(); goOrder(); });
+document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => { const t = T("السلام عليكم، عايز أجرب النسخة المجانية من DarkMate.", "Hi, I'd like to try the free version of DarkMate."); $("#msg").textContent = t; const wa = $("#wa"); wa.href = waLink(t); wa.style.opacity = ""; wa.style.pointerEvents = ""; goOrder(); }));
 $("#copy").addEventListener("click", async () => {
-  const t = $("#msg").textContent;
-  try { await navigator.clipboard.writeText(t); $("#copied").hidden = false; setTimeout(() => $("#copied").hidden = true, 1800); }
+  try { await navigator.clipboard.writeText($("#msg").textContent); $("#copied").hidden = false; setTimeout(() => $("#copied").hidden = true, 1800); }
   catch (e) { const r = document.createRange(); r.selectNodeContents($("#msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
 $("#cart").addEventListener("submit", e => e.preventDefault());
-$("#pick-lagcatchr").checked = true; update();
+
+// ---- ticker and typed line
+const LINES = [["LAGCATCHR", "FPS + 1% LOW", "var(--lag)"], ["LAGCATCHR", "STUTTER CAUSE AFTER EVERY MATCH", "var(--lag)"], ["REPLAYCLUTCH", "CTRL+F8 · LAST 60 s SAVED", "var(--rep)"], ["REPLAYCLUTCH", "NO WATERMARK · NO TIME LIMIT", "var(--rep)"], ["STEPCLUTCH", "17 GAME PROFILES", "var(--step)"], ["STEPCLUTCH", "FOOTSTEPS UP · RUMBLE DOWN", "var(--step)"], ["DARKMATE", "\"HEY LOL\" · ARABIC + ENGLISH", "var(--dark)"], ["DARKMATE", "FREE LOCAL AI BRAIN", "var(--dark)"]];
+const tk = $("#ticker"); const once = LINES.map(l => `<span style="--a:${l[2]}"><b>${l[0]}</b>${l[1]}</span>`).join(""); tk.innerHTML = once + once;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let li = 0; const twA = $("#tw-app"), twT = $("#tw-text");
+function nextLine() {
+  const [a, t, c] = LINES[li++ % LINES.length]; twA.textContent = a; twA.parentElement.style.setProperty("--a", c);
+  if (still) { twT.textContent = t; return; }
+  let i = 0; twT.textContent = ""; const step = setInterval(() => { twT.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(step); }, 38);
+}
+nextLine(); setInterval(nextLine, 2600);
+
+// ---- neon grid floor
+const cv = $("#floor"), cx = cv.getContext("2d"); let W = 0, H = 0, t0 = performance.now();
+const cols = ["255,138,61", "47,211,181", "167,139,250", "255,36,61"];
+function size() { const d = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; }
+function draw(now) {
+  cx.clearRect(0, 0, W, H); const hz = H * 0.58, t = ((now - t0) / 1000) % 1;
+  const g = cx.createLinearGradient(0, hz - H * .25, 0, hz + 10); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(167,139,250,.10)"); cx.fillStyle = g; cx.fillRect(0, hz - H * .25, W, H * .25 + 10);
+  for (let i = 0; i < 18; i++) { const p = (i + t) / 18, y = hz + (H - hz) * p * p; cx.strokeStyle = `rgba(${cols[i % 4]},${0.05 + p * 0.16})`; cx.lineWidth = 1 + p * 1.5; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+  for (let i = -14; i <= 14; i++) { cx.strokeStyle = `rgba(${cols[(i + 14) % 4]},.09)`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(W / 2 + i * W * 0.012, hz); cx.lineTo(W / 2 + i * W * 0.16, H); cx.stroke(); }
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener("resize", size); size(); requestAnimationFrame(draw);
+
+// ---- start
+let start = "ar";
+try { const q = new URLSearchParams(location.search).get("lang"); const s = localStorage.getItem("dt-lang"); start = q === "en" || q === "ar" ? q : s || ((navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en"); } catch (e) {}
+applyLang(start);
 </script>
 </body>
 </html>
