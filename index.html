@@ -423,7 +423,7 @@ const $ = s => document.querySelector(s);
 const FULL = Object.values(PRICES).reduce((a, b) => a + b, 0);
 let lang = "ar";
 const T = (ar, en) => lang === "en" ? en : ar;
-let pcApp = "", pcCode = ""; // filled when the page is opened from an app's "Get the full version" button
+let pcApp = "", pcCode = "", pcBundle = ""; // filled when the page is opened from an app's "Get the full version" button
 
 // ---- language
 function applyLang(l) {
@@ -452,8 +452,8 @@ function update() {
   const sum = all ? BUNDLE : full; $("#sum").textContent = sum;
   $("#save").textContent = all ? T(`وفّرت ${full - BUNDLE} جنيه`, `You save ${full - BUNDLE} EGP`) : "";
   const names = c.map(id => NAMES[id]).join(T(" و ", ", "));
-  const coded = pcCode && c.includes(pcApp);
-  const text = c.length ? T(`السلام عليكم، عايز أشتري النسخة الكاملة من: ${names}.\nالإجمالي: ${sum} جنيه.\n` + (coded ? `كود الجهاز في ${NAMES[pcApp]}: ${pcCode}\nهبعت صورة التحويل.` : `هبعت صورة التحويل وكود الجهاز من صفحة التفعيل.`), `Hi, I'd like the full version of: ${names}.\nTotal: ${sum} EGP.\n` + (coded ? `PC code in ${NAMES[pcApp]}: ${pcCode}\nI'll send the transfer screenshot.` : `I'll send the transfer screenshot and the PC code from the activation page.`)) : T("اختار برنامج واحد على الأقل.", "Pick at least one app.");
+  const coded = pcCode && c.includes(pcApp), bundled = pcBundle && all; // all four: one key made for the bundle code
+  const text = c.length ? T(`السلام عليكم، عايز أشتري النسخة الكاملة من: ${names}.\nالإجمالي: ${sum} جنيه.\n` + (bundled ? `كود الباقة: ${pcBundle}\nهبعت صورة التحويل.` : coded ? `كود الجهاز في ${NAMES[pcApp]}: ${pcCode}\nهبعت صورة التحويل.` : `هبعت صورة التحويل وكود الجهاز من صفحة التفعيل.`), `Hi, I'd like the full version of: ${names}.\nTotal: ${sum} EGP.\n` + (bundled ? `Bundle code: ${pcBundle}\nI'll send the transfer screenshot.` : coded ? `PC code in ${NAMES[pcApp]}: ${pcCode}\nI'll send the transfer screenshot.` : `I'll send the transfer screenshot and the PC code from the activation page.`)) : T("اختار برنامج واحد على الأقل.", "Pick at least one app.");
   $("#msg").textContent = text;
   const wa = $("#wa");
   if (SHOP.whatsapp && c.length) { wa.href = waLink(text); wa.style.opacity = ""; wa.style.pointerEvents = ""; wa.removeAttribute("aria-disabled"); }
@@ -510,7 +510,8 @@ applyLang(start);
 try {
   const h = new URLSearchParams(location.hash.slice(1)); const app = h.get("buy"); const code = (h.get("code") || "").toUpperCase();
   if (app && NAMES[app]) {
-    pcApp = app; if (/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(code)) pcCode = code;
+    const ok = x => /^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(x); const bc = (h.get("bundle") || "").toUpperCase();
+    pcApp = app; if (ok(code)) pcCode = code; if (ok(bc)) pcBundle = bc;
     $("#pick-" + app).checked = true; update();
     history.replaceState(null, "", location.pathname + location.search + "#order");
     // images above the order form change height as they load, so keep it in view until the page settles or the visitor scrolls
