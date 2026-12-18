@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to save a game clip after it already happened (PC)</title>
+<meta name="description" content="Missed the recording on your best play? Instant replay keeps the last seconds of your game in memory so you can save them afterwards. The free options on Windows compared: NVIDIA, AMD, Xbox Game Bar, OBS and ReplayClutch.">
+<link rel="canonical" href="https://1david831.github.io/guides/save-clip-after-it-happened.html">
+<meta property="og:title" content="How to save a game clip after it already happened (PC)">
+<meta property="og:description" content="Missed the recording on your best play? Instant replay keeps the last seconds of your game in memory so you can save them afterwards. The free options on Windows compared: NVIDIA, AMD, Xbox Game Bar, OBS and ReplayClutch.">
+<meta property="og:image" content="https://1david831.github.io/img/dy-icon.png">
+<link rel="icon" href="../img/dy-icon.png">
+<style>
+:root { --bg:#0E1120; --card:#171B2E; --line:#2A3050; --ink:#F1F3FA; --muted:#9AA3BF; --accent:#E8622A; --warm:#FFB088; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Tahoma, system-ui, sans-serif; line-height:1.7; }
+.wrap { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+nav a { color:var(--muted); text-decoration:none; font-size:14px; }
+h1 { font-size:clamp(26px, 5vw, 36px); line-height:1.25; margin:18px 0 8px; }
+.meta { color:var(--muted); font-size:14px; margin:0 0 28px; }
+h2 { font-size:22px; margin:36px 0 8px; color:var(--warm); }
+p, li { font-size:17px; }
+a { color:var(--accent); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:20px 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.stat b { display:block; font-size:28px; }
+.stat span { color:var(--muted); font-size:14px; }
+.note { background:var(--card); border-left:4px solid var(--accent); border-radius:8px; padding:14px 16px; margin:20px 0; }
+.cta { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; border-radius:12px; padding:16px; margin:32px 0 8px; }
+footer { color:var(--muted); font-size:13px; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../links.html">← DY Gaming Tech</a></nav>
+<h1>How to save a game clip after it already happened (PC)</h1>
+<p class="meta">Instant replay on Windows, compared · December 2026</p>
+<p>The best play of the night always happens when you are not recording. The fix is a feature called <b>instant replay</b> (also replay buffer): a program keeps the last seconds or minutes of your screen in memory all the time, and when something good happens you press one key and that part is saved as a video.</p>
+
+<h2>The free options</h2>
+<ul>
+  <li><b>NVIDIA app (Instant Replay).</b> Built into NVIDIA's software, low performance cost. NVIDIA graphics cards only.</li>
+  <li><b>AMD Software (Instant Replay).</b> The same idea for AMD Radeon cards.</li>
+  <li><b>Xbox Game Bar ("Record what happened").</b> Built into Windows, works on any card. Fewer options, and it has to be enabled in the Game Bar capture settings first.</li>
+  <li><b>OBS Studio (Replay Buffer).</b> Very flexible, free and open source. Takes the most setup: you build a scene, turn on the replay buffer and assign a hotkey.</li>
+  <li><b>ReplayClutch.</b> Our free tool, made to be the simple version: it runs in the background, holds the last minute, and <span style="white-space:nowrap">Ctrl+F8</span> saves it. No watermark and no time limit on clips.</li>
+</ul>
+
+<h2>What to look for</h2>
+<ol>
+  <li><b>Hardware encoding.</b> The recorder should use your graphics card's video encoder (NVENC on NVIDIA, AMF on AMD). That is what keeps the FPS cost small.</li>
+  <li><b>Replay length.</b> 30 to 60 seconds covers most fights. Longer buffers use more memory.</li>
+  <li><b>A hotkey that doesn't clash</b> with your game binds.</li>
+  <li><b>What happens after.</b> Most clips end up on TikTok or Shorts, so trimming and a vertical version save you an editor.</li>
+</ol>
+<div class="note">Instant replay records continuously, so it always costs a little performance. On a laptop, check your FPS with it on and off once. If the difference is more than a few frames, lower the replay resolution or frame rate.</div>
+
+<h2>Try ReplayClutch</h2>
+<p>The free version saves a 60-second replay at 1080p 60 FPS and includes recording, screenshots, trimming and GIF. The full version adds replays up to 10 minutes, 120 FPS, slow motion, montages and vertical video for TikTok.</p>
+<a class="cta" href="../links.html">Download ReplayClutch free</a>
+<p style="text-align:center;color:var(--muted);font-size:14px">Questions? Ask in our <a href="https://discord.gg/6fQzZqjeUu">Discord</a>.</p>
+<footer>© 2026 David Tech · <a href="pubg-low-fps-laptop.html">PUBG low FPS guide</a> · <a href="pubg-hear-footsteps.html">Footsteps guide</a> · <a href="save-clip-after-it-happened.html">Instant replay guide</a></footer>
+</div>
+</body>
+</html>
