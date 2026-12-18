@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBG low FPS on a gaming laptop: why lowering graphics doesn't help</title>
+<meta name="description" content="Got an RTX laptop but PUBG FPS won't go up when you lower graphics? Real data from 221 minutes of PUBG shows the CPU, not the GPU, was the limit. Here is how to check yours and what to fix.">
+<link rel="canonical" href="https://1david831.github.io/guides/pubg-low-fps-laptop.html">
+<meta property="og:title" content="PUBG low FPS on a gaming laptop: why lowering graphics doesn't help">
+<meta property="og:description" content="Real data from 221 minutes of PUBG: GPU 61%, busiest CPU core 92%. How to check what limits your FPS.">
+<meta property="og:image" content="https://1david831.github.io/img/dy-icon.png">
+<link rel="icon" href="../img/dy-icon.png">
+<style>
+:root { --bg:#0E1120; --card:#171B2E; --line:#2A3050; --ink:#F1F3FA; --muted:#9AA3BF; --accent:#E8622A; --warm:#FFB088; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Tahoma, system-ui, sans-serif; line-height:1.7; }
+.wrap { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+nav a { color:var(--muted); text-decoration:none; font-size:14px; }
+h1 { font-size:clamp(26px, 5vw, 36px); line-height:1.25; margin:18px 0 8px; }
+.meta { color:var(--muted); font-size:14px; margin:0 0 28px; }
+h2 { font-size:22px; margin:36px 0 8px; color:var(--warm); }
+p, li { font-size:17px; }
+a { color:var(--accent); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:20px 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.stat b { display:block; font-size:28px; }
+.stat span { color:var(--muted); font-size:14px; }
+.note { background:var(--card); border-left:4px solid var(--accent); border-radius:8px; padding:14px 16px; margin:20px 0; }
+.cta { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; border-radius:12px; padding:16px; margin:32px 0 8px; }
+footer { color:var(--muted); font-size:13px; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../links.html">← DY Gaming Tech</a></nav>
+
+<h1>PUBG low FPS on a gaming laptop: why lowering graphics doesn't help</h1>
+<p class="meta">Based on 221 minutes of real PUBG on an RTX 4060 laptop, measured with LagCatchr · December 2026</p>
+
+<p>You drop the graphics from Ultra to Low, restart the match, and the FPS counter barely moves. That is not a bug. It usually means your graphics card is not the part holding the game back.</p>
+
+<h2>What the data showed</h2>
+<p>We recorded 221 minutes of normal PUBG matches on a laptop with an RTX 4060 Laptop GPU. LagCatchr logged FPS, GPU load and the load on every CPU core the whole time.</p>
+<div class="stats">
+  <div class="stat"><b>115</b><span>average FPS</span></div>
+  <div class="stat"><b>61%</b><span>average GPU load</span></div>
+  <div class="stat"><b>92%</b><span>busiest CPU core</span></div>
+</div>
+<p>The GPU was only about 60% busy. If it were the limit, it would sit near 95–100%. Meanwhile one CPU core was almost maxed out. PUBG leans heavily on one main thread, so when that core is full, the GPU spends its time waiting for the next frame.</p>
+<p>That is what "CPU-bound" means. Lowering graphics makes each frame easier for the GPU, but the GPU was already waiting, so the FPS stays the same.</p>
+
+<h2>How to check your own PC</h2>
+<ol>
+  <li>Play one or two normal matches with an overlay or logger running.</li>
+  <li>Look at GPU usage. Mostly under 85–90%? The GPU is probably not your limit.</li>
+  <li>Look at the busiest single CPU core, not the total CPU percent. The total can read 30% while one core is at 95%.</li>
+  <li>If the busiest core is near the top and the GPU isn't, you are CPU-bound.</li>
+</ol>
+<div class="note">Total CPU usage hides this. In our session the total CPU average was only 26% while the busiest core averaged 92%. Always check per-core load.</div>
+
+<h2>What actually helps when you are CPU-bound</h2>
+<ul>
+  <li><b>Plug the laptop in</b> and pick the maximum performance mode in your laptop's control app (Alienware Command Center, Armoury Crate, Vantage and so on). On battery or a quiet mode, the CPU is held back first.</li>
+  <li><b>Close background apps that wake the CPU or disk</b>: browser tabs with video, launchers updating games, downloaders, recording tools you are not using, and vendor "helper" services. In our sessions, Steam and a download manager running in the background lined up with 108 ping spikes in one evening, and laptop vendor services used the disk mid-match.</li>
+  <li><b>Keep your graphics where you like them.</b> If you are CPU-bound, Low graphics costs you visibility and gives you nothing back.</li>
+  <li><b>Cap FPS a little under your average.</b> A steady 100 feels smoother than a number jumping between 80 and 140, and it gives the CPU some headroom.</li>
+  <li><b>Check the 1% low, not only the average.</b> Our average was 115 FPS but the 1% low was 37. That gap is what you feel as stutter.</li>
+</ul>
+
+<h2>Measure it instead of guessing</h2>
+<p>LagCatchr is a free Windows tool we made for exactly this. It runs during your match and afterwards tells you in plain words whether the GPU, a CPU core, your internet, or a background app was the problem, with the app's name.</p>
+<a class="cta" href="../links.html">Download LagCatchr free</a>
+<p style="text-align:center;color:var(--muted);font-size:14px">Questions? Ask in our <a href="https://discord.gg/6fQzZqjeUu">Discord</a>.</p>
+
+<footer>© 2026 David Tech · Numbers on this page come from one real laptop. Your PC will give different numbers; the method to read them is the same.</footer>
+</div>
+</body>
+</html>
