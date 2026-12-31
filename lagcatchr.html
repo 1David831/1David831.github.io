@@ -33,6 +33,11 @@ a { color:var(--accent); }
 footer { color:var(--muted); font-size:13px; margin-top:40px; }
 .shot { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:12px 0 8px; }
 [dir=rtl] { font-size:18px; }
+.film { position:relative; display:block; width:100%; max-width:300px; aspect-ratio:9/16; margin:16px auto 8px; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#000; cursor:pointer; }
+.film img, .film iframe { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
+.film span { position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; background:var(--accent); box-shadow:0 6px 24px #000a; }
+.film span::after { content:""; position:absolute; left:28px; top:22px; border:14px solid transparent; border-left:22px solid #0b0c12; border-right:0; }
+.film:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 </style>
 </head>
 <body>
@@ -43,8 +48,13 @@ footer { color:var(--muted); font-size:13px; margin-top:40px; }
 <img class="shot" src="img/lagcatchr.jpg" width="1105" height="700" alt="LagCatchr on Windows">
 <p>LagCatchr measures FPS and the 1% low in your own game before and after every tweak. After each match it tells you what caused the stutter: a program, a download, a Windows service, or heat.</p>
 <div class="note" lang="ar" dir="rtl">LagCatchr برنامج مجاني للويندوز بيقيس الفريمات و&quot;أقل 1%&quot; على لعبتك قبل وبعد أي تظبيط، وبعد كل ماتش بيقولك إيه اللي قطّع: برنامج، تحميل، خدمة ويندوز، ولا حرارة.</div>
+<h2>New: 10 Windows traps, in 41 seconds</h2>
+<p>Settings that may be on right now and take from your game. The video is in Arabic, with the name of every setting on screen.</p>
+<button class="film" type="button" id="film" aria-label="Play the video: 10 Windows traps"><img src="img/lagcatchr-traps.jpg" width="540" height="960" loading="lazy" alt=""><span></span></button>
+<p style="text-align:center;font-size:14px"><a href="https://youtube.com/shorts/hdIKeo7NWGI">Watch it on YouTube</a></p>
 <h2>What LagCatchr does</h2>
 <ul>
+  <li>New in 1.15.0, Windows traps: checks 12 settings that quietly cost frames, sound or a fight. Checking is free, and five of them can be fixed for free</li>
   <li>FPS counter over the game (Ctrl+Shift+F11)</li>
   <li>Smart scan: 3 seconds, then one-click fixes</li>
   <li>A report after every match, graded S to D</li>
@@ -61,5 +71,13 @@ footer { color:var(--muted); font-size:13px; margin-top:40px; }
 <p style="color:var(--muted);font-size:14px">Questions? Ask in our <a href="https://discord.gg/6fQzZqjeUu">Discord</a> or see it on <a href="https://www.youtube.com/@dygamingtech">YouTube</a>.</p>
 <footer>© 2026 David Tech · <a href="replayclutch.html">ReplayClutch</a> · <a href="stepclutch.html">StepClutch</a> · <a href="darkmate.html">DarkMate</a> · <a href="privacy.html">Privacy</a></footer>
 </div>
+<script>
+// YouTube is only loaded after a click on the picture
+document.getElementById("film").addEventListener("click", function () {
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/hdIKeo7NWGI?autoplay=1&playsinline=1"; f.title = "10 Windows traps"; f.allow = "autoplay; encrypted-media; fullscreen"; f.allowFullscreen = true;
+  this.replaceChildren(f);
+}, { once: true });
+</script>
 </body>
 </html>
